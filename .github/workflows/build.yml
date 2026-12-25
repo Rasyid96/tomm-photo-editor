@@ -1,0 +1,39 @@
+
+name: Build TOMM PHOTO EDITOR
+
+on:
+  push:
+    branches: [utama]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ekstrak proyek
+        run: |
+          mkdir project
+          unzip -q Tomm_Photo_Editor_Android_Project.zip -d project
+
+      - name: Cari dan bangun APK
+        run: |
+          GRADLEW=$(find project -name gradlew -type f | head -n 1)
+          test -n "$GRADLEW"
+          cd "$(dirname "$GRADLEW")"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Simpan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TOMM-PHOTO-EDITOR-APK
+          path: project/**/build/outputs/apk/debug/*.apk
