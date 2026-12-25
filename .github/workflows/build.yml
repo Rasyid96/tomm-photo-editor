@@ -1,14 +1,15 @@
-
 name: Build TOMM PHOTO EDITOR
 
-on:
+"on":
   push:
-    branches: [utama]
+    branches:
+      - utama
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Ambil kode proyek
         uses: actions/checkout@v4
